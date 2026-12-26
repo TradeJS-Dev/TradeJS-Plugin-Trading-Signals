@@ -1,6 +1,6 @@
 {
   "name": "@tradejs/plugin-trading-signals",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TradeJS chart plugin for trading-signals SMA(9) and SMA(21), with an opt-in crossover backtest example.",
   "type": "module",
   "packageManager": "yarn@4.13.0",
