@@ -43,32 +43,17 @@ strategies: ['@tradejs/plugin-trading-signals/example'],
 
 Нужны локальный проект с Redis Stack и Timescale и сохранённые свечи BTCUSDT на Bybit с 30 сентября по 5 декабря 2026 года по UTC. В этот период входят 60 дней прогрева. Для отчёта использованы TradeJS CLI и коннекторы 3.1.31-beta.365. Выполните команды в папке проекта. Если ключ Redis уже существует, замените `example` в обеих командах на свободное имя.
 
-````sh
-docker compose -f docker-compose.dev.yml exec -T redis redis-cli JSON.SET \
-  'users:root:backtests:configs:TradingSignalsCross:example' '
-
-Тест охватывает 29 ноября – 5 декабря по UTC. Вход происходит на открытии следующей свечи. Комиссия тейкера составляет 0,1%, проскальзывание на каждом исполнении — 0,02%, фандинг отключён. Стоп и цель отстоят от расчётной цены на 1% и 2%. При запросе риска 10 USDT расчёт количества учитывает ухудшение цены входа и резерв на издержки при проверке заявки. При ценовом разрыве убыток может превысить расчётный. Пример показывает работу плагина и не гарантирует доходность.
-
-## Собрать из исходников
-
 ```sh
-corepack enable
-yarn install --immutable
-yarn checks
-yarn pack --out ./plugin.tgz
-````
-
-Основной модуль регистрирует только индикаторы. Тесты проверяют ESM, CommonJS, регистрацию в TradeJS, исправления и пропуски свечей, направления пересечений и расчёт количества.
-\
-'{"INTERVAL":["15"],"MAX_LOSS_VALUE":[10]}' NX
+docker compose -f docker-compose.dev.yml exec -T redis redis-cli JSON.SET \
+  'users:root:backtests:configs:TradingSignalsCross:example' '$' \
+  '{"INTERVAL":["15"],"MAX_LOSS_VALUE":[10]}' NX
 
 npm run backtest -- --user root --config TradingSignalsCross:example \
---connector bybit --tickers BTCUSDT --timeframe 15 \
---startTime 1795910400000 --endTime 1796515200000 --cacheOnly \
---tests 1 --parallel 1 --backtestPriceMode open --backtestEntryDelayBars 1 \
---executionCosts '{"fees":{"makerRate":0,"takerRate":0.001},"slippage":{"baseBps":2,"spreadMultiplier":0,"marketImpactBps":0,"delayRiskMultiplier":0},"funding":{"enabled":false}}'
-
-````
+  --connector bybit --tickers BTCUSDT --timeframe 15 \
+  --startTime 1795910400000 --endTime 1796515200000 --cacheOnly \
+  --tests 1 --parallel 1 --backtestPriceMode open --backtestEntryDelayBars 1 \
+  --executionCosts '{"fees":{"makerRate":0,"takerRate":0.001},"slippage":{"baseBps":2,"spreadMultiplier":0,"marketImpactBps":0,"delayRiskMultiplier":0},"funding":{"enabled":false}}'
+```
 
 Тест охватывает 29 ноября – 5 декабря по UTC. Вход происходит на открытии следующей свечи. Комиссия тейкера составляет 0,1%, проскальзывание на каждом исполнении — 0,02%, фандинг отключён. Стоп и цель отстоят от расчётной цены на 1% и 2%. При запросе риска 10 USDT расчёт количества учитывает ухудшение цены входа и резерв на издержки при проверке заявки. При ценовом разрыве убыток может превысить расчётный. Пример показывает работу плагина и не гарантирует доходность.
 
@@ -79,6 +64,6 @@ corepack enable
 yarn install --immutable
 yarn checks
 yarn pack --out ./plugin.tgz
-````
+```
 
 Основной модуль регистрирует только индикаторы. Тесты проверяют ESM, CommonJS, регистрацию в TradeJS, исправления и пропуски свечей, направления пересечений и расчёт количества.
