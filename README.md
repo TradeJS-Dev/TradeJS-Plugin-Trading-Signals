@@ -4,6 +4,10 @@
 
 Plot two simple moving averages on the price chart with [trading-signals](https://github.com/bennycode/trading-signals) 8.4.1. The chart and the optional backtest calculate the same SMA(9) and SMA(21) from close prices.
 
+> **[Trading risks](https://docs.tradejs.dev/introduction/trading-risks)**
+>
+> Indicator values are not investment advice. The example uses simulated trades and cannot guarantee future returns.
+
 ## Add the indicators
 
 Use Node.js 24 and a TradeJS project with compatible @tradejs/core and @tradejs/types (3.1.30 or later in the 3.x line).
